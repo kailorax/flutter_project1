@@ -1,5 +1,5 @@
 import 'package:flutter/material.dart';
-import 'package:flutter_application_1/page/form_input_page.dart';
+import 'form_input_page.dart';
 
 class BerandaPage extends StatelessWidget {
   final Function(Map<String, dynamic>) onDataUpdated;
@@ -8,23 +8,22 @@ class BerandaPage extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      appBar: AppBar(
-        title: const Text("Beranda", style: TextStyle(color: Colors.white)),
-        backgroundColor: Colors.blue,
-      ),
-      body: Padding(
-        padding: const EdgeInsets.all(20),
-        child: Column(
-          children: [
-            // Tombol Abu-abu
-            _btnMenu(context, "Show Dialog", Colors.grey, () => _showAlertDialog(context)),
-            const SizedBox(height: 15),
-            // Tombol Biru
-            _btnMenu(context, "Input Data", Colors.blue, () async {
-              final result = await Navigator.push(context, MaterialPageRoute(builder: (ctx) => const FormInputPage()));
-              if (result != null) onDataUpdated(result);
-            }),
-          ],
+      body: Center(
+        child: Padding(
+          padding: const EdgeInsets.all(20),
+          child: Column(
+            mainAxisAlignment: MainAxisAlignment.center,
+            children: [
+              const Icon(Icons.catching_pokemon, size: 100, color: Colors.red),
+              const SizedBox(height: 30),
+              _btnMenu(context, "Show Alert", Colors.grey, () => _showAlertDialog(context)),
+              const SizedBox(height: 15),
+              _btnMenu(context, "Input Trainer Data", const Color(0xFF2A75BB), () async {
+                final result = await Navigator.push(context, MaterialPageRoute(builder: (ctx) => const FormInputPage()));
+                if (result != null) onDataUpdated(result);
+              }),
+            ],
+          ),
         ),
       ),
     );
@@ -36,7 +35,7 @@ class BerandaPage extends StatelessWidget {
       height: 50,
       child: ElevatedButton(
         onPressed: action,
-        style: ElevatedButton.styleFrom(backgroundColor: color, shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(12))),
+        style: ElevatedButton.styleFrom(backgroundColor: color, shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(15))),
         child: Text(text, style: const TextStyle(color: Colors.white)),
       ),
     );
@@ -46,9 +45,9 @@ class BerandaPage extends StatelessWidget {
     showDialog(
       context: context,
       builder: (ctx) => AlertDialog(
-        title: const Text("AlertDialog"),
-        content: const Text("Ini AlertDialog"),
-        actions: [TextButton(onPressed: () => Navigator.pop(ctx), child: const Text("Tutup"))],
+        title: const Text("Info"),
+        content: const Text("Aplikasi siap digunakan, Trainer!"),
+        actions: [TextButton(onPressed: () => Navigator.pop(ctx), child: const Text("OK"))],
       ),
     );
   }
